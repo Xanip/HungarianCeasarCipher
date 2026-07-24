@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import Scroll from './Scroll';
 import CipherWheel from './CipherWheel';
 
