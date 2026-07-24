@@ -45,42 +45,41 @@ export default function App() {
     return (
         <div style={{
             minHeight: '100vh',
-            width: '100vw',
             backgroundColor: '#1a110a',
             backgroundImage: 'radial-gradient(circle at 50% 50%, #2a1b10 0%, #0d0804 100%)',
             display: 'flex',
             justifyContent: 'center',
             alignItems: 'center', 
             padding: '20px',
-            boxSizing: 'border-box',
-            gap: '20px', 
             
-            // THE FIX: Allow wrapping on smaller displays, prevent overflow
-            flexWrap: 'wrap', 
-            overflowX: 'hidden' 
+            // Set gap to 0 so we can manually control the spacing with margins
+            gap: '0px', 
+            flexWrap: 'nowrap',
+            overflowX: 'auto' 
         }}>
             
             {/* LEFT SIDE: The Parchment Handout */}
-            <div style={{ flex: '1 1 500px', maxWidth: '700px', minWidth: '320px', display: 'flex', justifyContent: 'center' }}>
-                <Scroll 
-                    inputText={inputText}
-                    setInputText={setInputText}
-                    outputText={outputText}
-                    isDecoding={isDecoding}
-                    setIsDecoding={setIsDecoding}
-                />
-            </div>
+            <Scroll 
+                inputText={inputText}
+                setInputText={setInputText}
+                outputText={outputText}
+                isDecoding={isDecoding}
+                setIsDecoding={setIsDecoding}
+            />
 
             {/* RIGHT SIDE: The Mechanical Wheel */}
             <div style={{ 
-                flex: '1 1 350px',
-                maxWidth: '450px',
-                minWidth: '300px',
                 display: 'flex', 
                 flexDirection: 'column', 
                 alignItems: 'center', 
                 gap: '15px',
-                marginLeft: '0px', // Removed heavy negative margin so it doesn't force a blowout
+
+                // THE FIX: Pulls the wheel to the left, ignoring the scroll's transparent border
+                // If it is still too far away, increase this to -150px or -200px.
+                // If it overlaps the text too much, reduce it to -50px.
+                marginLeft: '-120px', 
+                
+                // Ensures the wheel renders on top of the invisible image border
                 zIndex: 10 
             }}>
                 <h2 style={{ color: '#e8c974', fontFamily: 'serif', margin: 0, textShadow: '2px 2px 4px rgba(0,0,0,0.8)', fontSize: '1.8rem', opacity: 0.9 }}>
